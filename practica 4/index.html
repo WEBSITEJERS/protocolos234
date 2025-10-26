@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Práctica 4 - Espectrofotometría y Determinación de Concentraciones</title>
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8fafc;
+            color: #333;
+            line-height: 1.7;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Encabezado */
+        header {
+            background: linear-gradient(135deg, #5f1a3a, #822c52);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            border-radius: 0 0 10px 10px;
+        }
+        
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Navegación */
+        nav {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 40px;
+            overflow: hidden;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+        }
+        
+        nav li {
+            flex: 1;
+            text-align: center;
+            border-right: 1px solid #f1f1f1;
+        }
+        
+        nav li:last-child {
+            border-right: none;
+        }
+        
+        nav a {
+            display: block;
+            padding: 18px 20px;
+            text-decoration: none;
+            color: #2d3748;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+        
+        nav a:hover, nav a.active {
+            background: linear-gradient(135deg, #822c52, #5f1a3a);
+            color: white;
+        }
+        
+        /* Secciones de contenido */
+        section {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            padding: 35px;
+            margin-bottom: 35px;
+            transition: transform 0.3s ease;
+        }
+        
+        section:hover {
+            transform: translateY(-5px);
+        }
+        
+        h2 {
+            color: #5f1a3a;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e2e8f0;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        h2::before {
+            content: "";
+            display: inline-block;
+            width: 8px;
+            height: 30px;
+            background: linear-gradient(to bottom, #822c52, #5f1a3a);
+            margin-right: 15px;
+            border-radius: 4px;
+        }
+        
+        p {
+            margin-bottom: 20px;
+            text-align: justify;
+            font-size: 1.05rem;
+        }
+        
+        /* Tarjetas de información */
+        .info-card {
+            background-color: #fdf0f4;
+            border-left: 4px solid #822c52;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .info-card h3 {
+            color: #5f1a3a;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        /* Ecuación */
+        .ecuacion {
+            background-color: #f1f5f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            border: 1px solid #e2e8f0;
+        }
+        
+        /* Estilos para tablas */
+        .tabla-practica {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .tabla-practica caption {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #5f1a3a;
+            padding: 20px;
+            background-color: #fdf0f4;
+            border-bottom: 2px solid #822c52;
+        }
+        
+        .tabla-practica th {
+            background: linear-gradient(135deg, #822c52, #5f1a3a);
+            color: white;
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .tabla-practica td {
+            padding: 16px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+            text-align: justify;
+        }
+        
+        .tabla-practica tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        
+        .tabla-practica tr:hover {
+            background-color: #fdf0f4;
+            transition: background-color 0.3s ease;
+        }
+        
+        .tabla-practica tr:last-child td {
+            border-bottom: none;
+        }
+        
+        /* Cuestionario */
+        .cuestionario {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            padding: 35px;
+            margin-bottom: 35px;
+        }
+        
+        .pregunta {
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #f8fafc;
+            border-radius: 8px;
+            border-left: 4px solid #822c52;
+        }
+        
+        .pregunta h3 {
+            color: #822c52;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        /* Referencias */
+        .referencias {
+            background-color: #fdf0f4;
+            border-left: 4px solid #822c52;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 0 8px 8px 0;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        .referencias h3 {
+            margin-bottom: 15px;
+            color: #5f1a3a;
+            font-size: 1.4rem;
+        }
+        
+        .referencias ol {
+            padding-left: 20px;
+            columns: 1;
+        }
+        
+        .referencias li {
+            margin-bottom: 15px;
+            text-align: justify;
+            break-inside: avoid;
+            padding: 8px;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 4px;
+        }
+        
+        .url-container {
+            background-color: #f8fafc;
+            padding: 8px;
+            border-radius: 4px;
+            margin-top: 5px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .referencias a {
+            color: #822c52;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            word-break: break-all;
+            hyphens: auto;
+            display: inline-block;
+            max-width: 100%;
+        }
+        
+        .referencias a:hover {
+            color: #5f1a3a;
+            text-decoration: underline;
+        }
+        
+        /* Pie de página */
+        footer {
+            text-align: center;
+            padding: 25px 0;
+            margin-top: 40px;
+            color: #718096;
+            border-top: 1px solid #e2e8f0;
+            font-size: 1rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav li {
+                border-right: none;
+                border-bottom: 1px solid #f1f1f1;
+            }
+            
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            header p {
+                font-size: 1.1rem;
+            }
+            
+            section {
+                padding: 25px;
+            }
+            
+            .tabla-practica {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .tabla-practica th,
+            .tabla-practica td {
+                padding: 12px;
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Práctica 4 - Determinación de Concentraciones mediante Espectrofotometría</h1>
+            <p>Análisis de muestras utilizando la Ley de Beer-Lambert</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <nav>
+            <ul>
+                <li><a href="../index.html">Práctica 2</a></li>
+                <li><a href="../practica 3/index.html">Práctica 3</a></li>
+                <li><a href="index.html" class="active">Práctica 4</a></li>
+            </ul>
+        </nav>
+        
+        <!-- Introducción -->
+        <section id="introduccion">
+            <h2>Introducción</h2>
+            <p>La espectrofotometría es una técnica analítica fundamental que permite determinar la concentración de sustancias en solución mediante la medición de la absorbancia de luz. Esta práctica tiene como objetivo aplicar los principios de la espectrofotometría para cuantificar analitos desconocidos utilizando un espectrofotómetro y construyendo una curva de calibración basada en la Ley de Beer-Lambert.</p>
+        </section>
+        
+        <!-- Objetivo -->
+        <section id="objetivo">
+            <h2>Objetivo</h2>
+            <p> Manejar el espectrofotómetro en la medición de la absorbancia. Elaborar una curva patrón de S analito. Cuantificar la concentración de una muestra problema del mismo analito.</p>
+        </section>
+        
+        <!-- Planteamiento del problema -->
+        <section id="planteamiento">
+            <h2>Planteamiento del Problema</h2>
+            <p>En el análisis químico, conocer con exactitud la concentración de las sustancias disueltas en una solución es fundamental para garantizar la calidad de los productos alimenticios, controlar contaminantes en el medio ambiente y analizar muestras biológicas. Estas mediciones permiten obtener información confiable sobre la composición de una sustancia, lo que resulta esencial para la investigación científica y el control industrial¹.</p>
+            
+            <p>Sin embargo, los métodos tradicionales, como la titulación, pueden ser procesos largos, costosos y con un margen de error humano considerable. Con los avances tecnológicos, han surgido métodos ópticos más rápidos y precisos, como la espectrofotometría, que permiten determinar la concentración de una sustancia midiendo la cantidad de luz que absorbe al atravesar una muestra líquida².</p>
+            
+            <div class="info-card">
+                <h3>Pregunta de Investigación</h3>
+                <p>¿Es posible determinar la concentración de un analito desconocido en una solución mediante la medición de su absorbancia de luz, utilizando un espectrofotómetro y una curva patrón basada en la Ley de Beer-Lambert³?</p>
+            </div>
+        </section>
+        
+        <!-- Antecedentes -->
+        <section id="antecedentes">
+            <h2>Antecedentes</h2>
+            
+            <h3>¿Qué es un Espectrofotómetro?</h3>
+            <p>Un espectrofotómetro es un instrumento que mide cuánta luz absorbe una sustancia cuando un haz de luz pasa a través de ella. A partir de esa medición, se puede calcular la concentración de la sustancia en la solución, ya que existe una relación directa entre la cantidad de luz absorbida y la concentración del compuesto analizado⁴.</p>
+            
+            <p>Este instrumento es esencial en la espectrometría, una técnica que analiza cómo interactúa la luz con la materia para conocer su composición química. Los espectrofotómetros pueden trabajar en distintos rangos del espectro electromagnético, como el ultravioleta (UV), visible (Vis) e infrarrojo (IR), dependiendo del tipo de muestra que se estudie⁵.</p>
+            
+            <p>La absorbancia se obtiene comparando la intensidad de la luz antes y después de atravesar la muestra: a mayor absorbancia, mayor concentración. Este principio permite obtener resultados rápidos y precisos en distintos tipos de análisis, desde control de calidad hasta investigaciones biológicas⁶.</p>
+            
+            <div class="info-card">
+                <h3>Historia del Espectrofotómetro</h3>
+                <p>El origen del espectrofotómetro se remonta al siglo XIX, cuando en 1859 se observó que los gases absorbían luz a longitudes de onda específicas, lo que permitió deducir su composición química⁷. En 1935, Arthur C. Hardy desarrolló el primer prototipo de espectrofotómetro, aunque su uso práctico era limitado debido a su tamaño y precisión.</p>
+                
+                <p>Años más tarde, en 1940, Arnold O. Beckman y su equipo crearon el primer espectrofotómetro funcional, que revolucionó la química analítica. Este nuevo instrumento permitió reducir los tiempos de análisis de semanas a minutos, y mejoró la precisión de las mediciones, haciendo posible obtener resultados más confiables⁸.</p>
+                
+                <p>Durante la Segunda Guerra Mundial, el espectrofotómetro fue usado para estudiar compuestos químicos estratégicos, como el tolueno en la fabricación de TNT y la penicilina en el ámbito médico⁹. Posteriormente, se convirtió en una herramienta indispensable en bioquímica, medicina y farmacología, siendo clave en experimentos tan importantes como los primeros análisis completos de ADN⁸.</p>
+            </div>
+            
+            <h3>¿Para qué Sirve un Espectrofotómetro?</h3>
+            <p>El espectrofotómetro se utiliza para medir la absorbancia de una muestra, lo que permite conocer la concentración de los compuestos presentes. Su utilidad abarca una gran variedad de campos: en la industria alimentaria para verificar pureza o frescura, en la farmacéutica para controlar la calidad de medicamentos, y en la investigación científica para analizar proteínas, ADN o pigmentos vegetales¹⁰.</p>
+            
+            <p>Por ejemplo, un proceso que antes tomaba semanas, como la medición de vitamina A, hoy se realiza en cuestión de minutos gracias a la espectrofotometría⁶. Su precisión y rapidez lo convierten en un instrumento esencial para el control de calidad y la investigación moderna².</p>
+            
+            <div class="info-card">
+                <h3>¿Cómo Funciona un Espectrofotómetro?</h3>
+                <p>El funcionamiento básico del espectrofotómetro se basa en la interacción entre la luz y la materia. Una fuente de luz emite un rayo que pasa por un monocromador, el cual separa la luz en longitudes de onda específicas. Luego, la luz atraviesa una celda que contiene la muestra, y un detector mide la intensidad de la luz que logra pasar⁴.</p>
+                
+                <p>La diferencia entre la luz inicial y la transmitida permite calcular la absorbancia (A), de acuerdo con la Ley de Beer-Lambert, expresada como:</p>
+                
+                <div class="ecuacion">
+                    A = εcl
+                </div>
+                
+                <p>donde:</p>
+                <ul>
+                    <li><strong>A</strong> es la absorbancia</li>
+                    <li><strong>ε</strong> es el coeficiente de absorción molar</li>
+                    <li><strong>c</strong> es la concentración</li>
+                    <li><strong>l</strong> es la longitud del recorrido óptico</li>
+                </ul>
+                
+                <p>Esta relación permite determinar la concentración del analito en la muestra a partir de la cantidad de luz absorbida³.</p>
+            </div>
+            
+            <h3>Partes de un Espectrofotómetro</h3>
+            <p>Un espectrofotómetro está compuesto por distintos elementos que trabajan de forma coordinada:</p>
+            
+            <ol>
+                <li><strong>Fuente de luz:</strong> puede ser una lámpara de tungsteno (para el rango visible) o una lámpara de deuterio (para luz ultravioleta).</li>
+                <li><strong>Monocromador:</strong> selecciona una longitud de onda específica.</li>
+                <li><strong>Celda o cubeta:</strong> contiene la muestra líquida, fabricada de materiales como cuarzo, vidrio o plástico, dependiendo del rango de luz utilizado.</li>
+                <li><strong>Detector:</strong> convierte la energía de la luz en señal eléctrica.</li>
+                <li><strong>Sistema de registro:</strong> interpreta los datos y muestra la absorbancia en pantalla⁴⁵.</li>
+            </ol>
+            
+            <p>El buen funcionamiento de cada componente asegura que las mediciones sean precisas, estables y reproducibles⁹.</p>
+            
+            <h3>Tipos de Espectrofotómetros</h3>
+            <p>Existen diferentes tipos de espectrofotómetros, diseñados para aplicaciones específicas:</p>
+            
+            <ul>
+                <li><strong>UV-Vis (Ultravioleta-Visible):</strong> mide entre 190 y 1100 nm y se usa en análisis de proteínas, ADN y pigmentos naturales⁵.</li>
+                <li><strong>Infrarrojo (IR):</strong> empleado para identificar compuestos orgánicos según sus vibraciones moleculares⁶.</li>
+                <li><strong>De Absorción Atómica (AAS):</strong> utilizado para medir concentraciones de metales como plomo, cobre o hierro⁵.</li>
+                <li><strong>De Fluorescencia:</strong> detecta la luz emitida por sustancias que han sido excitadas por radiación luminosa⁶.</li>
+                <li><strong>FTIR (Transformada de Fourier):</strong> analiza estructuras moleculares complejas⁵.</li>
+                <li><strong>CD (Dicroísmo Circular):</strong> estudia proteínas y moléculas quirales, es decir, aquellas que tienen estructuras "en espejo"⁷.</li>
+            </ul>
+            
+            <p>Cada tipo tiene ventajas según la naturaleza del análisis: desde estudios biológicos hasta aplicaciones industriales y medioambientales⁶.</p>
+            
+            <h3>Aplicaciones del Espectrofotómetro</h3>
+            <p>El espectrofotómetro tiene un amplio rango de aplicaciones. En el sector alimentario, se usa para medir el contenido de pigmentos como clorofila y carotenoides, que indican el grado de madurez de frutas y verduras¹⁰. En el ámbito ambiental, permite detectar contaminantes como cianuros, nitritos o metales pesados en agua o aire⁹.</p>
+            
+            <p>En biología y medicina, se utiliza para analizar proteínas, enzimas, biomarcadores y ADN, siendo una herramienta indispensable para la investigación biomolecular⁸. En industria farmacéutica, controla la pureza y concentración de medicamentos. También se aplica en minería, petroquímica, forense y hasta en astrofísica, donde ayuda a estudiar la composición de materiales extraterrestres¹⁰.</p>
+            
+            <p>Gracias a su precisión, rapidez y versatilidad, la espectrofotometría se ha convertido en una de las técnicas más utilizadas en los laboratorios modernos⁶.</p>
+            
+            <div class="info-card">
+                <h3>Espectroscopía: ¿Qué es y para qué Sirve?</h3>
+                <p>La espectroscopía es la rama de la ciencia que estudia cómo la luz interactúa con la materia. Permite identificar y cuantificar sustancias al analizar cómo absorben o emiten radiación electromagnética. Se usa en distintas áreas de la ciencia, desde la química hasta la astronomía⁷.</p>
+                
+                <p>Por ejemplo, la espectroscopía Raman analiza las vibraciones moleculares y tiene aplicaciones en biomedicina, nanotecnología y ciencias planetarias⁷. En la enseñanza de la química, también se desarrollan prototipos de espectrofotómetros modulares de bajo costo, que permiten a los estudiantes comprender de manera práctica los principios de la espectrofotometría⁴.</p>
+                
+                <p>En conjunto, la espectroscopía y la espectrofotometría han impulsado el progreso científico y tecnológico, proporcionando una base sólida para la investigación en múltiples campos⁶⁹.</p>
+            </div>
+        </section>
+        <section id="metodologia">
+            <h2>Metodología</h2>
+            <p>A continuación se describe el procedimiento detallado para la determinación de concentraciones utilizando el espectrofotómetro:</p>
+       <table class="tabla-practica">
+    <caption>Protocolo Experimental para Espectrofotometría</caption>
+    <thead>
+        <tr>
+            <th>Actividad</th>
+            <th>Descripción</th>
+            <th>Material o Equipo</th>
+            <th>Precauciones y Cuidados</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Preparar en una botella de agua de un litro una solución stock de colorante pesando 1 g de colorante y llevándolo a 1000 g</strong></td>
+            <td>Se elabora una solución concentrada de colorante rojo disolviendo 1 g en agua destilada hasta alcanzar un peso total de 1000 g, que servirá como base para diluciones.</td>
+            <td>Agua destilada, colorante para alimentos rojo, frascos gerber, balanza, espectrofotómetro</td>
+            <td>Manipular con cuidado el colorante para evitar derrames; usar equipo limpio y seco; pesar con precisión.</td>
+        </tr>
+        <tr>
+            <td><strong>Etiquetar 6 frascos gerber como sigue: blanco, 1/100, 2/100, 3/100, 4/100 y 5/100, blanco</strong></td>
+            <td>Se identifican los frascos con etiquetas que indican las diluciones a preparar y el frasco de referencia (blanco).</td>
+            <td>Frascos gerber, etiquetas o marcador</td>
+            <td>Asegurarse de que las etiquetas sean claras y no se borren; evitar contaminación cruzada.</td>
+        </tr>
+        <tr>
+            <td><strong>Transferir de la solución stock a cada frasco respectivamente los siguientes volúmenes, 0 mL, 1 mL, 2 mL, 3 mL, 4 mL, 5 mL y llevar a 100 g con agua</strong></td>
+            <td>Se transfieren volúmenes específicos de la solución stock a los frascos y se completan con agua destilada hasta 100 g para obtener las diluciones correspondientes.</td>
+            <td>Pipeta, agua destilada, frascos gerber</td>
+            <td>Usar pipetas calibradas; agregar agua destilada lentamente para evitar errores en la dilución.</td>
+        </tr>
+        <tr>
+            <td><strong>Etiquetar un frasco de gerber como muestra, transferir 10 mL de refresco y llevarlo a 100 g de agua (eliminar la mayor cantidad de gas posible)</strong></td>
+            <td>Se prepara una muestra con 10 mL de refresco, se elimina el gas y se completa con agua destilada hasta 100 g para su análisis.</td>
+            <td>Frasco gerber, refresco, agua destilada, pipeta</td>
+            <td>Eliminar gas con cuidado para no alterar la muestra; evitar burbujas al transferir.</td>
+        </tr>
+        <tr>
+            <td><strong>Tomar la lectura en el aparato para cada solución en el orden anteriormente establecido y registrar la lectura en la escala G</strong></td>
+            <td>Se mide la absorbancia de cada solución en el espectrofotómetro siguiendo el orden establecido (blanco, diluciones y muestra) y se registran los valores en la escala G.</td>
+            <td>Espectrofotómetro</td>
+            <td>Calibrar el equipo con el blanco primero; manejar el equipo con cuidado para evitar daños.</td>
+        </tr>
+    </tbody>
+</table>
+        </section>
+        <!-- Cuestionario -->
+        
+        
+        <!-- Referencias -->
+        <section id="referencias">
+            <h2>Referencias Bibliográficas</h2>
+            <div class="referencias">
+                <ol>
+                    <li>
+                        MT. Espectrofotómetros UV/VIS: Análisis químico preciso [Internet]. MT; 2023 [citado 2023 Oct 25].
+                        <div class="url-container">
+                            Disponible en: <a href="https://www.mt.com/mx/es/home/products/Laboratory_Analytics_Browse/uv-vis-spectrometers/spectrometer-chemical-analysis.html?filter[aplicaci%C3%B3n]=Agua" target="_blank">https://www.mt.com/mx/es/home/products/Laboratory_Analytics_Browse/uv-vis-spectrometers/spectrometer-chemical-analysis.html</a>
+                        </div>
+                    </li>
+                    <li>
+                        Arellano I. Espectrofotómetros, que son y para qué sirven [Internet]. CISLAB; 2023 [citado 2023 Oct 25].
+                        <div class="url-container">
+                            Disponible en: <a href="https://www.cislab.com.mx/blog/el-blog-del-quimico-1/espectrofotometros-que-son-y-para-que-sirven-36" target="_blank">https://www.cislab.com.mx/blog/el-blog-del-quimico-1/espectrofotometros-que-son-y-para-que-sirven-36</a>
+                        </div>
+                    </li>
+                    <li>
+                        Universidad Nacional Autónoma de México. Construcción y caracterización de un espectrofotómetro de absorción de luz [Internet]. UNAM; 2020 [citado 2023 Oct 25].
+                        <div class="url-container">
+                            Disponible en: <a href="https://www.paginaspersonales.unam.mx/app/webroot/files/3340/2020-09-03-181728_Espectrofotometro.pdf" target="_blank">https://www.paginaspersonales.unam.mx/app/webroot/files/3340/2020-09-03-181728_Espectrofotometro.pdf</a>
+                        </div>
+                    </li>
+                    <li>
+                        Ramos Paredes L, Charca Benavente JR, Veleto Sapacayo MI. Prototipo de un espectrofotómetro modular para la enseñanza de la química. Rev Eureka Ensen Divulg Cienc [Internet]. 2023;20(2):2402.
+                        <div class="url-container">
+                            Disponible en: <a href="https://rodin.uca.es/bitstream/handle/10498/28434/92073956010.pdf?sequence=1&isAllowed=y" target="_blank">https://rodin.uca.es/bitstream/handle/10498/28434/92073956010.pdf</a>
+                        </div>
+                    </li>
+                    <li>
+                        BD TEAM. What are the Different Types of Spectrophotometers? [Internet]. MSE Supplies; 2023 [citado 2023 Oct 25].
+                        <div class="url-container">
+                            Disponible en: <a href="https://www.msesupplies.com/blogs/news/what-are-the-different-types-of-spectrophotometers" target="_blank">https://www.msesupplies.com/blogs/news/what-are-the-different-types-of-spectrophotometers</a>
+                        </div>
+                    </li>
+                    <li>
+                        Danaher Life Sciences. Spectrophotometry: Uses, Advantages & Applications [Internet]. Danaher Life Sciences; 2023 [citado 2023 Oct 25].
+                        <div class="url-container">
+                            Disponible en: <a href="https://lifesciences.danaher.com/us/en/library/spectrophotometry.html" target="_blank">https://lifesciences.danaher.com/us/en/library/spectrophotometry.html</a>
+                        </div>
+                    </li>
+                    <li>
+                        Castro Ramos J, Villanueva Luna AE, Ortiz Lima CM. Espectroscopia Raman y sus aplicaciones. Opt Pura Apl [Internet]. 2013;46(1):83-95.
+                        <div class="url-container">
+                            Disponible en: <a href="https://www.sedoptica.es/Menu_Volumenes/Pdfs/OPA46-1-83.pdf" target="_blank">https://www.sedoptica.es/Menu_Volumenes/Pdfs/OPA46-1-83.pdf</a>
+                        </div>
+                    </li>
+                    <li>
+                        García RD. Instrumentos que revolucionaron la química: la historia del espectrofotómetro. Avances en Química [Internet]. 2018;13(3):79-82.
+                        <div class="url-container">
+                            Disponible en: <a href="https://www.redalyc.org/articulo.oa?id=93368279004" target="_blank">https://www.redalyc.org/articulo.oa?id=93368279004</a>
+                        </div>
+                    </li>
+                    <li>
+                        VIRESA. Espectrofotometría, un avance en la ciencia [Internet]. VIRESA; 2022 [citado 2023 Oct 25].
+                        <div class="url-container">
+                            Disponible en: <a href="https://viresa.com.mx/blog_espectrofotometria_avance_en_la_ciencia" target="_blank">https://viresa.com.mx/blog_espectrofotometria_avance_en_la_ciencia</a>
+                        </div>
+                    </li>
+                    <li>
+                        MT. Espectrofotómetros UV/VIS: Análisis químico preciso [Internet]. MT; 2023 [citado 2023 Oct 25].
+                        <div class="url-container">
+                            Disponible en: <a href="https://www.mt.com/mx/es/home/products/Laboratory_Analytics_Browse/uv-vis-spectrometers/spectrometer-chemical-analysis.html" target="_blank">https://www.mt.com/mx/es/home/products/Laboratory_Analytics_Browse/uv-vis-spectrometers/spectrometer-chemical-analysis.html</a>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+    </div>
+
+<div class="container">
+    <section class="cuestionario">
+    <h2>Cuestionario</h2>
+    
+    <div class="pregunta">
+        <h3>1. ¿Qué características debe tener una sustancia para poder ser cuantificada mediante la espectrofotometría Ultravioleta-visible?</h3>
+        <p>La espectrofotometría UV-Vis requiere que la sustancia pueda absorber radiación en la región ultravioleta cercana (180–390 nm) o visible (390–780 nm), lo que provoca transiciones electrónicas. Esta propiedad permite relacionar la absorbancia con la concentración mediante la Ley de Beer (A = εcl), donde la sustancia debe tener un coeficiente de absorción molar (ε) significativo. Es aplicable a compuestos orgánicos e inorgánicos, y su versatilidad se amplía si puede convertirse en un derivado absorbente, minimizando interferencias con técnicas como la espectrofotometría derivativa.<sup>1</sup></p>
+    </div>
+    
+    <div class="pregunta">
+        <h3>2. ¿Qué es el espectro electromagnético?</h3>
+        <p>El espectro electromagnético es la clasificación de las ondas electromagnéticas según su energía, frecuencia o longitud de onda, que abarca desde rayos gamma hasta ondas de radio.<sup>2</sup></p>
+        <div style="text-align: center; margin: 20px 0;">
+            <img src="1.png" alt="Espectro Electromagnético" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            <p style="font-style: italic; margin-top: 10px; color: #666;">Figura 1: Representación del espectro electromagnético mostrando los diferentes tipos de radiación según su longitud de onda.</p>
+        </div>
+    </div>
+    
+    <div class="pregunta">
+        <h3>3. ¿Qué es una longitud de onda?</h3>
+        <p>La longitud de onda es la distancia recorrida por una onda entre dos puntos consecutivos de la misma fase, como dos máximos o mínimos, representada por la letra griega λ (lambda). Es una distancia real de la onda, no necesariamente del medio que la propaga, y se mide en metros o submúltiplos como nanómetros (nm), siendo clave en ondas electromagnéticas como la luz visible (400–700 nm).<sup>3</sup></p>
+    </div>
+    
+    <div class="pregunta">
+        <h3>4. ¿Cuáles son los colores del espectro visible y a qué longitudes de onda corresponden?</h3>
+        <p>El espectro visible abarca de 400 nm a 700 nm, con los siguientes colores: violeta (400–450 nm), azul (450–495 nm), verde (495–570 nm), amarillo (570–590 nm), naranja (590–620 nm) y rojo (620–700 nm). Estos rangos reflejan la respuesta humana a diferentes frecuencias de luz.<sup>3</sup></p>
+    </div>
+    
+    <div class="pregunta">
+        <h3>5. ¿Qué es una curva de calibración y para qué nos sirve?</h3>
+        <p>Una curva de calibración es la representación gráfica que relaciona la señal instrumental con la concentración de un analito, obtenida a partir de estándares certificados y soluciones de concentraciones conocidas. Sirve para establecer un intervalo de trabajo con precisión y exactitud validadas, permitiendo interpolar la concentración de una muestra desconocida a partir de su respuesta instrumental, apoyada en una ecuación lineal (y = mx + b) con un coeficiente de determinación R² > 0.995.<sup>4</sup></p>
+    
+    </div>
+    
+    
+ 
+</section>
+</div>
+<div class="container">
+<div class="referencias">
+    <h3>Referencias Bibliográficas</h3>
+    <ol>
+        <li>
+            ScienceDirect. Ultraviolet Visible Spectrophotometry [Internet]. ScienceDirect; 2019 [citado 2025 Oct 25].
+            <div class="url-container">
+                Disponible en: <a href="https://www.sciencedirect.com/topics/medicine-and-dentistry/ultraviolet-visible-spectrophotometry" target="_blank">https://www.sciencedirect.com/topics/medicine-and-dentistry/ultraviolet-visible-spectrophotometry</a>
+            </div>
+        </li>
+        <li>
+            UNAM. Espectro electromagnético [Internet]. Alianza Bunam UNAM; 2023 [citado 2025 Oct 25].
+            <div class="url-container">
+                Disponible en: <a href="https://alianza.bunam.unam.mx/cch/espectro-electromagnetico/" target="_blank">https://alianza.bunam.unam.mx/cch/espectro-electromagnetico/</a>
+            </div>
+        </li>
+        <li>
+            Equipos y Laboratorio de Colombia. ¿Qué es la longitud de onda? [Internet]. Equipos y Laboratorio; s.f. [citado 2025 Oct 25].
+            <div class="url-container">
+                Disponible en: <a href="https://www.equiposylaboratorio.com/portal/articulo-ampliado/que-es-la-longitud-de-onda" target="_blank">https://www.equiposylaboratorio.com/portal/articulo-ampliado/que-es-la-longitud-de-onda</a>
+            </div>
+        </li>
+        <li>
+            AGQ Labs Chile. Análisis químico, medir es comparar [Internet]. AGQ Labs; 2017 [citado 2025 Oct 25].
+            <div class="url-container">
+                Disponible en: <a href="https://agqlabs.cl/wp-content/uploads/Analisis-quimico-medir-es-comparar.pdf" target="_blank">https://agqlabs.cl/wp-content/uploads/Analisis-quimico-medir-es-comparar.pdf</a>
+            </div>
+        </li>
+    </ol>
+</div>
+
+</div>
+    <footer>
+        <div class="container">
+            <p>IPN-BBVA-JERS &copy; 2025</p>
+        </div>
+    </footer>
+</body>
+</html>

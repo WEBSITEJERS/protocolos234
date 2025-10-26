@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protocolos de Práctica - Laboratorio</title>
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8fafc;
+            color: #333;
+            line-height: 1.7;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Encabezado */
+        header {
+            background: linear-gradient(135deg, #1a3a5f, #2c5282);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            border-radius: 0 0 10px 10px;
+        }
+        
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Navegación */
+        nav {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 40px;
+            overflow: hidden;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+        }
+        
+        nav li {
+            flex: 1;
+            text-align: center;
+            border-right: 1px solid #f1f1f1;
+        }
+        
+        nav li:last-child {
+            border-right: none;
+        }
+        
+        nav a {
+            display: block;
+            padding: 18px 20px;
+            text-decoration: none;
+            color: #2d3748;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+        
+        nav a:hover, nav a.active {
+            background: linear-gradient(135deg, #2c5282, #1a3a5f);
+            color: white;
+        }
+        
+        /* Secciones de contenido */
+        section {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            padding: 35px;
+            margin-bottom: 35px;
+            transition: transform 0.3s ease;
+        }
+        
+        section:hover {
+            transform: translateY(-5px);
+        }
+        
+        h2 {
+            color: #1a3a5f;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e2e8f0;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        h2::before {
+            content: "";
+            display: inline-block;
+            width: 8px;
+            height: 30px;
+            background: linear-gradient(to bottom, #2c5282, #1a3a5f);
+            margin-right: 15px;
+            border-radius: 4px;
+        }
+        
+        p {
+            margin-bottom: 20px;
+            text-align: justify;
+            font-size: 1.05rem;
+        }
+        
+        /* Tarjetas de información */
+        .info-card {
+            background-color: #f7fafc;
+            border-left: 4px solid #2c5282;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .info-card h3 {
+            color: #2c5282;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        /* Ecuación */
+        .ecuacion {
+            background-color: #f1f5f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            border: 1px solid #e2e8f0;
+        }
+        
+        /* Referencias */
+        .referencias {
+            background-color: #f0f9ff;
+            border-left: 4px solid #2c5282;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .referencias h3 {
+            margin-bottom: 15px;
+            color: #1a3a5f;
+            font-size: 1.4rem;
+        }
+        
+        .referencias ol {
+            padding-left: 20px;
+            columns: 2;
+            column-gap: 40px;
+        }
+        
+        .referencias li {
+            margin-bottom: 10px;
+            text-align: justify;
+            break-inside: avoid;
+        }
+        
+        /* Pie de página */
+        footer {
+            text-align: center;
+            padding: 25px 0;
+            margin-top: 40px;
+            color: #718096;
+            border-top: 1px solid #e2e8f0;
+            font-size: 1rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav li {
+                border-right: none;
+                border-bottom: 1px solid #f1f1f1;
+            }
+            
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            header p {
+                font-size: 1.1rem;
+            }
+            
+            section {
+                padding: 25px;
+            }
+            
+            .referencias ol {
+                columns: 1;
+            }
+        }
+
+        .tabla-practica {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 30px 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.tabla-practica caption {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #1a3a5f;
+    padding: 20px;
+    background-color: #f0f9ff;
+    border-bottom: 2px solid #2c5282;
+}
+
+.tabla-practica th {
+    background: linear-gradient(135deg, #2c5282, #1a3a5f);
+    color: white;
+    padding: 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.tabla-practica td {
+    padding: 16px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+    text-align: justify;
+}
+
+.tabla-practica tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+.tabla-practica tr:hover {
+    background-color: #f0f9ff;
+    transition: background-color 0.3s ease;
+}
+
+.tabla-practica tr:last-child td {
+    border-bottom: none;
+}
+
+/* Responsive para tabla */
+@media (max-width: 768px) {
+    .tabla-practica {
+        display: block;
+        overflow-x: auto;
+    }
+    
+    .tabla-practica th,
+    .tabla-practica td {
+        padding: 12px;
+        font-size: 0.95rem;
+    }
+}
+
+.referencias a {
+    color: #2c5282;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.referencias a:hover {
+    color: #1a3a5f;
+    text-decoration: underline;
+}
+.referencias {
+    background-color: #f0f9ff;
+    border-left: 4px solid #2c5282;
+    padding: 25px;
+    margin: 30px 0;
+    border-radius: 0 8px 8px 0;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.referencias h3 {
+    margin-bottom: 15px;
+    color: #1a3a5f;
+    font-size: 1.4rem;
+}
+
+.referencias ol {
+    padding-left: 20px;
+    columns: 1; /* Cambié a una sola columna para mejor legibilidad */
+}
+
+.referencias li {
+    margin-bottom: 15px;
+    text-align: justify;
+    break-inside: avoid;
+    padding: 8px;
+    background-color: rgba(255, 255, 255, 0.7);
+    border-radius: 4px;
+}
+
+.referencias a {
+    color: #2c5282;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    word-break: break-all;
+    hyphens: auto;
+    display: inline-block;
+    max-width: 100%;
+}
+
+.referencias a:hover {
+    color: #1a3a5f;
+    text-decoration: underline;
+}
+
+/* Estilo adicional para mejorar la presentación de URLs largas */
+.url-container {
+    background-color: #f8fafc;
+    padding: 8px;
+    border-radius: 4px;
+    margin-top: 5px;
+    border: 1px solid #e2e8f0;
+}
+
+/* Estilos para el cuestionario */
+.cuestionario {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    padding: 35px;
+    margin-bottom: 35px;
+}
+
+.cuestionario h2 {
+    color: #1a3a5f;
+    margin-bottom: 25px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e2e8f0;
+    font-size: 1.8rem;
+}
+
+.pregunta {
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: #f8fafc;
+    border-radius: 8px;
+    border-left: 4px solid #2c5282;
+}
+
+.pregunta h3 {
+    color: #2c5282;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.pregunta p {
+    margin-bottom: 10px;
+    text-align: justify;
+}
+
+/* Estilos para la tabla de teorías */
+.tabla-teorias {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.tabla-teorias caption {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #1a3a5f;
+    padding: 20px;
+    background-color: #f0f9ff;
+    border-bottom: 2px solid #2c5282;
+    caption-side: top;
+}
+
+.tabla-teorias th {
+    background: linear-gradient(135deg, #2c5282, #1a3a5f);
+    color: white;
+    padding: 16px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.tabla-teorias td {
+    padding: 16px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+    text-align: justify;
+}
+
+.tabla-teorias tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+.tabla-teorias tr:hover {
+    background-color: #f0f9ff;
+    transition: background-color 0.3s ease;
+}
+
+.tabla-teorias tr:last-child td {
+    border-bottom: none;
+}
+
+/* Responsive para tablas */
+@media (max-width: 768px) {
+    .tabla-teorias, .tabla-practica {
+        display: block;
+        overflow-x: auto;
+    }
+    
+    .tabla-teorias th,
+    .tabla-teorias td {
+        padding: 12px;
+        font-size: 0.9rem;
+        white-space: nowrap;
+    }
+    
+    .pregunta {
+        padding: 15px;
+    }
+}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Protocolos de Práctica de Laboratorio</h1>
+            <p>Medición de pH con Potenciómetro - Instituto Politécnico Nacional</p>
+        </div>
+    </header>
+    
+    <div class="container">
+         <nav>
+    <ul>
+        <li><a href="index.html" class="active">Práctica 2</a></li>
+        <li><a href="practica 3/index.html">Práctica 3</a></li>
+        <li><a href="practica 4/index.html">Práctica 4</a></li>
+    </ul>
+</nav>
+        
+        <section id="introduccion">
+            <h2>Introducción</h2>
+            <p>Realizar la medición de pH de diferentes sustancias y alimentos haciendo uso del potenciómetro, según lo indicado en la práctica del Instituto Politécnico Nacional.</p>
+        </section>
+        
+        <section id="objetivo">
+            <h2>Objetivo</h2>
+            <p>Medir el pH de diferentes sustancias y alimentos usando un potenciómetro, siguiendo las indicaciones del Instituto Politécnico Nacional.</p>
+        </section>
+        
+        <section id="planteamiento">
+            <h2>Planteamiento del problema</h2>
+            <p>En la vida diaria, muchas sustancias y alimentos tienen distintos niveles de acidez o alcalinidad que afectan su calidad y seguridad. Surge la pregunta: ¿cómo podemos medir con precisión el pH de estas sustancias para saber si son ácidas, neutras o básicas usando un potenciómetro?</p>
+        </section>
+        
+        <section id="antecedentes">
+            <h2>Antecedentes del potenciómetro</h2>
+            <p>El potenciómetro es un aparato que mide diferencias de voltaje y se utiliza para conocer el pH de una solución. Funciona gracias al principio potenciométrico, que detecta el voltaje producido por la diferencia en la cantidad de iones hidrógeno (H⁺) entre una solución de referencia y la muestra que se analiza¹.</p>
+            
+            <div class="info-card">
+                <h3>Definición de pH</h3>
+                <p>El pH se define como el logaritmo negativo de la concentración de iones hidrógeno (-log[H⁺]). Indica el grado de acidez de una sustancia en una escala que va de 0 a 14: los valores menores a 7 son ácidos, el 7 es neutro y los mayores a 7 son básicos². Aunque el pH no tiene una unidad física porque proviene de un logaritmo, se expresa comúnmente en "unidades de pH" para poder comparar los niveles de acidez o basicidad³.</p>
+            </div>
+            
+            <p>Esta escala fue creada en 1909 por Søren P. L. Sørensen para facilitar el estudio de las soluciones acuosas.</p>
+            
+            <p>El potenciómetro fue ideado en 1841 por Johann Christian Poggendorff, quien diseñó un modelo con un hilo deslizante para medir voltajes con exactitud⁴. Años después, en 1934, Arnold O. Beckman desarrolló el primer medidor de pH electrónico en el Instituto de Tecnología de California, con el fin de controlar la acidez en la industria de los cítricos⁵. Este instrumento fue mucho más preciso que los métodos anteriores basados en colores y se popularizó rápidamente⁶.</p>
+            
+            <div class="info-card">
+                <h3>Funcionamiento del potenciómetro</h3>
+                <p>El potenciómetro mide el pH mediante un electrodo de vidrio que responde a los iones H⁺ y un electrodo de referencia que se mantiene estable. La diferencia de voltaje entre ambos, medida en milivoltios (mV), se convierte en valor de pH usando la ecuación de Nernst:</p>
+                
+                <div class="ecuacion">
+                    E = E⁰ - (RT/nF) log[H⁺]
+                </div>
+                
+                <p>donde a 25 °C corresponde aproximadamente a 59 mV por cada unidad de pH⁷.</p>
+            </div>
+            
+            <p>La medición del pH es muy importante en la industria alimentaria, ya que permite garantizar la calidad y seguridad de los productos, por ejemplo, en el control del crecimiento de levaduras o mohos⁸. Las partes principales del potenciómetro son el electrodo de vidrio, el electrodo de referencia (como el de plata/cloruro de plata), el electrolito (normalmente cloruro de potasio), el cuerpo del electrodo y el medidor digital que muestra el valor del pH⁹. Algunos modelos incluyen además compensación de temperatura, que corrige los cambios de lectura causados por variaciones térmicas¹⁰.</p>
+            <section id="tipos-potenciometros">
+    <h2>Tipos de Potenciómetros de pH</h2>
+    <p>Los tipos principales de potenciómetros de pH son los de mesa (precisos para laboratorio), los portátiles (compactos para mediciones de campo) y los «lápiz» (básicos y económicos para usos sencillos). También existen métodos como el papel indicador (tiras reactivas) que son menos precisos, y los sensores especializados para aplicaciones específicas, como los de proceso o sensores de vidrio¹¹.</p>
+    
+    <div class="info-card">
+        <h3>Potenciómetros de mesa</h3>
+        <p>Son instrumentos de alta precisión que se utilizan en laboratorios. Generalmente tienen una membrana de vidrio sensible que mejora la exactitud de la medición. Pueden ser más complejos y tener funciones avanzadas.</p>
+    </div>
+    
+    <div class="info-card">
+        <h3>Potenciómetros portátiles</h3>
+        <p>Son dispositivos compactos y fáciles de transportar, ideales para mediciones fuera del laboratorio, como en el campo o la industria. Permiten detectar la diferencia de potencial eléctrico y obtener resultados precisos de manera móvil.</p>
+    </div>
+    
+    <div class="info-card">
+        <h3>Potenciómetros tipo «lápiz» o de bolsillo</h3>
+        <p>Son los más sencillos y económicos, diseñados para una lectura rápida y básica. Su diseño es muy práctico para mediciones rápidas en una variedad de líquidos.</p>
+    </div>
+</section>
+<section id="procedimiento">
+    <h2>Metodologia chupete</h2>
+    <p>A continuación se describe el procedimiento detallado para la medición de pH utilizando el potenciómetro:</p>
+    
+    <table class="tabla-practica">
+        <caption>Metodologia Chupeton </caption>
+        <thead>
+            <tr>
+                <th>Actividad</th>
+                <th>Explicación</th>
+                <th>Material o equipo</th>
+                <th>Precauciones o cuidados</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>1. Encender el potenciómetro</strong></td>
+                <td>Encender el aparato para comprobar que funciona correctamente antes de comenzar. Es importante revisar que la pantalla muestre valores estables y que esté calibrado con soluciones de pH conocidas (como pH 4, 7 y 10) para asegurar una medición precisa.</td>
+                <td>Potenciómetro portátil</td>
+                <td>Revisar que tenga batería o esté conectado a la corriente. Si no está calibrado, hacerlo antes de medir, ya que una mala calibración puede causar errores de hasta ±0.1 unidades de pH. Usarlo en un lugar con temperatura estable (20–25 °C) para evitar variaciones en las lecturas.</td>
+            </tr>
+            <tr>
+                <td><strong>2. Enjuagar el electrodo con agua destilada y secar</strong></td>
+                <td>Lavar el electrodo con agua destilada para quitar residuos o contaminantes de pruebas anteriores. Secarlo con cuidado antes de usarlo para que esté limpio y listo para la siguiente medición.</td>
+                <td>Agua destilada, papel absorbente</td>
+                <td>No frotar con fuerza ni usar telas ásperas, ya que pueden dañar el vidrio del electrodo. No usar agua del grifo porque contiene iones que alteran las mediciones. Si no se usa enseguida, mantener el electrodo húmedo para evitar grietas.</td>
+            </tr>
+            <tr>
+                <td><strong>3. Vaciar la muestra en un frasco Gerber hasta la mitad</strong></td>
+                <td>Colocar la sustancia o alimento a analizar (por ejemplo, jugo de limón o salsa) hasta la mitad del frasco. Esto permite sumergir bien el electrodo sin que se derrame la muestra y facilita mezclarla si es necesario.</td>
+                <td>Frascos de vidrio Gerber (uno por muestra), sustancias a analizar (como jugo de limón, salsa, bebida industrializada, limpiador, etc.)</td>
+                <td>Asegurarse de que los frascos estén limpios y secos para evitar contaminación. Usar guantes al manipular sustancias irritantes como desengrasantes o limpiadores. No llenar demasiado para evitar salpicaduras.</td>
+            </tr>
+            <tr>
+                <td><strong>4. Sumergir el electrodo hasta la línea marcada "f"</strong></td>
+                <td>Introducir el electrodo en la muestra hasta la marca "f". Esa marca indica la profundidad correcta para que el sensor entre completamente en contacto con la solución y la medición sea precisa.</td>
+                <td>Electrodo del potenciómetro, frasco con la muestra</td>
+                <td>No sumergir más allá de la marca para no dañar el electrodo. Si la muestra es espesa (como salsa), moverla suavemente para eliminar burbujas que podrían alterar la lectura.</td>
+            </tr>
+            <tr>
+                <td><strong>5. Esperar que la lectura se estabilice y registrarla</strong></td>
+                <td>Esperar de 10 a 30 segundos hasta que el valor del pH deje de cambiar. Cuando el número se mantenga estable, anotarlo en la bitácora para compararlo con otros resultados (por ejemplo, el jugo de limón suele tener pH de 2 a 3).</td>
+                <td>Bitácora o cuaderno de laboratorio, pluma o lápiz, potenciómetro</td>
+                <td>Registrar el valor en cuanto se estabilice. Si tarda más de un minuto, revisar que el electrodo esté limpio o que el equipo esté bien calibrado. No dejar el electrodo mucho tiempo en soluciones muy ácidas o muy básicas para evitar daños.</td>
+            </tr>
+            <tr>
+                <td><strong>6. Enjuagar nuevamente el electrodo con agua destilada y secar</strong></td>
+                <td>Limpiar otra vez el electrodo después de cada medición para eliminar restos de la muestra y evitar que afecten la siguiente lectura.</td>
+                <td>Agua destilada, papel absorbente</td>
+                <td>Lavar al menos tres veces si la muestra es espesa o pegajosa. Secar con cuidado, sin frotar. Si se observa cambio de color o daño en el electrodo, no continuar hasta revisarlo.</td>
+            </tr>
+            <tr>
+                <td><strong>7. Repetir los pasos con las demás muestras</strong></td>
+                <td>Realizar los mismos pasos (del 2 al 6) con cada una de las seis muestras. Esto permite comparar los valores de pH entre sustancias ácidas, neutras y básicas.</td>
+                <td>Todos los materiales anteriores: frascos, muestras, agua destilada, papel absorbente, potenciómetro</td>
+                <td>Medir en orden (de la sustancia menos ácida a la más ácida) para evitar contaminación. Limpiar el área entre muestras. Guardar el electrodo en su solución especial de almacenamiento (KCl 3 M) al finalizar.</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+
+           <div class="referencias">
+    <h3>Referencias Bibliográficas</h3>
+    <ol>
+        <li>
+            Universidad Rafael Belloso Chacín. Marco teórico [Internet]. Maracaibo: URBE; s.f. [citado 2025 Oct 20]. 
+            <div class="url-container">
+                Disponible en: <a href="https://virtual.urbe.edu/tesispub/0061758/cap02.pdf" target="_blank">https://virtual.urbe.edu/tesispub/0061758/cap02.pdf</a>
+            </div>
+        </li>
+        <li>
+            Nave R. pH as a Measure of Acid and Base Properties [Internet]. Atlanta: Georgia State University; s.f. [citado 2025 Oct 20].
+            <div class="url-container">
+                Disponible en: <a href="https://hyperphysics.phy-astr.gsu.edu/hbasees/Chemical/ph.html" target="_blank">https://hyperphysics.phy-astr.gsu.edu/hbasees/Chemical/ph.html</a>
+            </div>
+        </li>
+        <li>
+            Bello J, Sotos J. Gasometría [Internet]. s.l.: UniNet; s.f. [citado 2025 Oct 20].
+            <div class="url-container">
+                Disponible en: <a href="https://uninet.edu/tratado/c020105.html" target="_blank">https://uninet.edu/tratado/c020105.html</a>
+            </div>
+        </li>
+        <li>
+            Maron SH, Prutton CF. Fundamentos de fisicoquímica [Internet]. s.l.: Academia.edu; s.f. [citado 2025 Oct 20].
+            <div class="url-container">
+                Disponible en: <a href="https://www.academia.edu/40186800/Fundamentos_fisicoquimica_maron_y_prutto" target="_blank">https://www.academia.edu/40186800/Fundamentos_fisicoquimica_maron_y_prutto</a>
+            </div>
+        </li>
+        <li>
+            Sensores pH [Internet]. s.l.: Academia.edu; s.f. [citado 2025 Oct 20].
+            <div class="url-container">
+                Disponible en: <a href="https://www.academia.edu/38690499/SENSORES_PH" target="_blank">https://www.academia.edu/38690499/SENSORES_PH</a>
+            </div>
+        </li>
+        <li>
+            Equipos principales del laboratorio de biotecnología "potenciómetro o pHmetro" [Internet]. s.l.: Academia.edu; s.f. [citado 2025 Oct 20].
+            <div class="url-container">
+                Disponible en: <a href="https://www.academia.edu/44414798/EQUIPOS_PRINCIPALES_DEL_LABORATORIO_DE_BIOTECNOLOGIA_POTENCI%25C3%2593METRO_O_PHMETRO_" target="_blank">https://www.academia.edu/44414798/EQUIPOS_PRINCIPALES_DEL_LABORATORIO_DE_BIOTECNOLOGIA_POTENCIÓMETRO_O_PHMETRO_</a>
+            </div>
+        </li>
+        <li>
+            Universidad Politécnica de Catalunya. Estudio del comportamiento de reactores [Internet]. Barcelona: UPCommons; s.f. [citado 2025 Oct 20].
+            <div class="url-container">
+                Disponible en: <a href="https://upcommons.upc.edu/bitstreams/be2cc22b-bb03-484f-8644-65a6c88c9e57/download" target="_blank">https://upcommons.upc.edu/bitstreams/be2cc22b-bb03-484f-8644-65a6c88c9e57/download</a>
+            </div>
+        </li>
+        <li>
+            Hernández-Cruz MA, Castro-Rosas J, Hernández-Juárez M, Vázquez-Cuevas GM, Gómez-Aldapa CA. Kluyveromyces marxianus, sus aplicaciones en lactosuero [Internet]. Hidalgo: Universidad Autónoma del Estado de Hidalgo; 2023 [citado 2025 Oct 20].
+            <div class="url-container">
+                Disponible en: <a href="https://repository.uaeh.edu.mx/revistas/index.php/icbi/article/download/9362/9284/54607" target="_blank">https://repository.uaeh.edu.mx/revistas/index.php/icbi/article/download/9362/9284/54607</a>
+            </div>
+        </li>
+        <li>
+            Sánchez Ríos I. Prontuario TEIN 2001 [Internet]. Bayamón: Universidad de Puerto Rico en Bayamón; 2016 [citado 2025 Oct 20].
+            <div class="url-container">
+                Disponible en: <a href="https://docs.uprb.edu/deptelec/prontuarios/TEIN-2001.pdf" target="_blank">https://docs.uprb.edu/deptelec/prontuarios/TEIN-2001.pdf</a>
+            </div>
+        </li>
+        <li>
+            Torres AP, Camberato D, Lopez RG, Mickelbart M. Medición de pH y conductividad eléctrica en sustratos [Internet]. West Lafayette: Purdue University; s.f. [citado 2025 Oct 20].
+            <div class="url-container">
+                Disponible en: <a href="https://www.extension.purdue.edu/extmedia/ho/ho-237-sw.pdf" target="_blank">https://www.extension.purdue.edu/extmedia/ho/ho-237-sw.pdf</a>
+            </div>
+        </li>
+
+        <li>
+    Medidores de pH México. Potenciómetro [Internet]. México: Medidores de pH México; s.f. [citado 2025 Oct 20].
+    <div class="url-container">
+        Disponible en: <a href="https://medidoresdeph.mx/potenciometro" target="_blank">https://medidoresdeph.mx/potenciometro</a>
+    </div>
+</li>
+
+    </ol>
+</div>
+<section class="cuestionario">
+    <h2>Cuestionario</h2>
+    
+    <div class="pregunta">
+        <h3>1. Definir el concepto de pH</h3>
+        <p>El pH, o potencial de hidrógeno, es una medida que indica qué tan ácida o básica (alcalina) es una sustancia. Se basa en la cantidad de iones de hidrógeno (H⁺) presentes en una solución. Se calcula con la fórmula pH = -log[H⁺], que representa el logaritmo negativo de la concentración de esos iones.</p>
+        <p>La escala del pH va de 0 a 14: los valores menores a 7 indican una sustancia ácida, el 7 corresponde a una sustancia neutra, y los valores mayores a 7 representan sustancias básicas o alcalinas¹.</p>
+    </div>
+    
+    <div class="pregunta">
+        <h3>2. Sustancias ácidas, básicas o neutras que pueden encontrarse en casa</h3>
+        <p><strong>• Ácidas:</strong> vinagre (contiene ácido acético), jugo de limón (ácido cítrico), refresco de cola (ácido fosfórico)³.</p>
+        <p><strong>• Básicas:</strong> amoniaco (usado como limpiador), bicarbonato de sodio (antiácido), jabón líquido (contiene hidróxido de sodio diluido)³.</p>
+        <p><strong>• Neutras:</strong> agua destilada, leche pasteurizada, solución salina al 0.9% (cloruro de sodio)³.</p>
+    </div>
+    
+    <div class="pregunta">
+        <h3>3. Características de las sustancias ácidas</h3>
+        <p>Las sustancias ácidas se reconocen porque tienen sabor agrio y reaccionan con los metales liberando gas hidrógeno. En el agua, producen iones H⁺, lo que permite que conduzcan electricidad.</p>
+        <p>Además, pueden ser corrosivas para la piel y materiales, cambian el papel tornasol a color rojo, reaccionan con las bases para formar sal y agua, y muchas veces producen burbujas al contacto con carbonatos como el carbonato de calcio³.</p>
+    </div>
+    
+    <div class="pregunta">
+        <h3>4. Características de las sustancias básicas</h3>
+        <p>Las sustancias básicas tienen sabor amargo y una textura resbalosa o jabonosa. En el agua, producen iones OH⁻, lo que también las hace buenas conductoras de electricidad.</p>
+        <p>Pueden disolver grasas, neutralizar los ácidos, y cambiar el papel tornasol a color azul. Si se manejan sin cuidado, pueden ser irritantes o corrosivas, ya que algunas destruyen tejido orgánico o causan daños si se inhalan³.</p>
+    </div>
+
+    <!-- Tabla de Teorías de Ácidos y Bases -->
+    <table class="tabla-teorias">
+        <caption>Teorías de Ácidos y Bases</caption>
+        <thead>
+            <tr>
+                <th>Teoría</th>
+                <th>Definición de Ácido</th>
+                <th>Definición de Base</th>
+                <th>Ejemplo de Reacción</th>
+                <th>Referencia</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Arrhenius</strong></td>
+                <td>Sustancia que libera iones H⁺ en agua</td>
+                <td>Sustancia que libera iones OH⁻ en agua</td>
+                <td>HCl → H⁺ + Cl⁻; NaOH → Na⁺ + OH⁻</td>
+                <td>[5]</td>
+            </tr>
+            <tr>
+                <td><strong>Brønsted-Lowry</strong></td>
+                <td>Sustancia que dona protones (H⁺)</td>
+                <td>Sustancia que acepta protones (H⁺)</td>
+                <td>HCl + NH₃ → NH₄⁺ + Cl⁻</td>
+                <td>[6]</td>
+            </tr>
+            <tr>
+                <td><strong>Lewis</strong></td>
+                <td>Sustancia que acepta un par de electrones</td>
+                <td>Sustancia que dona un par de electrones</td>
+                <td>BF₃ + NH₃ → F₃B-NH₃</td>
+                <td>[7]</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+<div class="referencias">
+    <h3>Referencias Bibliográficas</h3>
+    <ol>
+        <li>
+            HANNA Instruments Colombia. ¿Qué es el pH? [Internet]. Bogotá: HANNA Instruments Colombia; s.f. [citado 2025 Oct 20].
+            <div class="url-container">
+                Disponible en: <a href="https://www.hannacolombia.com/blog/post/447/que-es-el-ph?srsltid=AfmBOorocFDVMLyVNGBvhk9qWLfOdF2Oh0kNqkdRMQy9mzbHiZ7HWHD7" target="_blank">https://www.hannacolombia.com/blog/post/447/que-es-el-ph</a>
+            </div>
+        </li>
+        <li>
+            Pochteca México. Sustancias ácidas, básicas y neutras [Internet]. México: Pochteca; s.f. [citado 2025 Oct 20].
+            <div class="url-container">
+                Disponible en: <a href="https://mexico.pochteca.net/sustancias-acidas-basicas-y-neutras/" target="_blank">https://mexico.pochteca.net/sustancias-acidas-basicas-y-neutras/</a>
+            </div>
+        </li>
+        <li>
+            Pochteca México. Sustancias ácidas, básicas y neutras [Internet]. México: Pochteca; s.f. [citado 2025 Oct 20].
+            <div class="url-container">
+                Disponible en: <a href="https://mexico.pochteca.net/sustancias-acidas-basicas-y-neutras/" target="_blank">https://mexico.pochteca.net/sustancias-acidas-basicas-y-neutras/</a>
+            </div>
+        </li>
+        <li>
+            Pochteca México. Sustancias ácidas, básicas y neutras [Internet]. México: Pochteca; s.f. [citado 2025 Oct 20].
+            <div class="url-container">
+                Disponible en: <a href="https://mexico.pochteca.net/sustancias-acidas-basicas-y-neutras/" target="_blank">https://mexico.pochteca.net/sustancias-acidas-basicas-y-neutras/</a>
+            </div>
+        </li>
+        <li>
+            Deranged Physiology. The Arrhenius definition of acids and bases [Internet]. s.l.: Deranged Physiology; s.f. [citado 2025 Oct 20].
+            <div class="url-container">
+                Disponible en: <a href="https://derangedphysiology.com/main/cicm-primary-exam/acid-base-physiology/Chapter-102/arrhenius-definition-acids-and-bases" target="_blank">https://derangedphysiology.com/main/cicm-primary-exam/acid-base-physiology/Chapter-102/arrhenius-definition-acids-and-bases</a>
+            </div>
+        </li>
+        <li>
+            Chemistry LibreTexts. Brønsted Concept of Acids and Bases [Internet]. Davis: University of California; s.f. [citado 2025 Oct 20].
+            <div class="url-container">
+                Disponible en: <a href="https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_(Physical_and_Theoretical_Chemistry)/Acids_and_Bases/Acid/Bronsted_Concept_of_Acids_and_Bases" target="_blank">https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_(Physical_and_Theoretical_Chemistry)/Acids_and_Bases/Acid/Bronsted_Concept_of_Acids_and_Bases</a>
+            </div>
+        </li>
+        <li>
+            Purdue University. The Lewis Definitions of Acids and Bases [Internet]. West Lafayette: Purdue University; s.f. [citado 2025 Oct 20].
+            <div class="url-container">
+                Disponible en: <a href="https://chemed.chem.purdue.edu/genchem/topicreview/bp/ch11/lewis.php" target="_blank">https://chemed.chem.purdue.edu/genchem/topicreview/bp/ch11/lewis.php</a>
+            </div>
+        </li>
+        
+    </ol>
+    
+    <footer>
+        <div class="container">
+            <p>IPN-BBVA-JERS &copy; 2025</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Práctica 3 - Refractómetro ABBE</title>
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8fafc;
+            color: #333;
+            line-height: 1.7;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Encabezado */
+        header {
+            background: linear-gradient(135deg, #1a5f3a, #2c8252);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            border-radius: 0 0 10px 10px;
+        }
+        
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Navegación */
+        nav {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 40px;
+            overflow: hidden;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+        }
+        
+        nav li {
+            flex: 1;
+            text-align: center;
+            border-right: 1px solid #f1f1f1;
+        }
+        
+        nav li:last-child {
+            border-right: none;
+        }
+        
+        nav a {
+            display: block;
+            padding: 18px 20px;
+            text-decoration: none;
+            color: #2d3748;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+        
+        nav a:hover, nav a.active {
+            background: linear-gradient(135deg, #2c8252, #1a5f3a);
+            color: white;
+        }
+        
+        /* Secciones de contenido */
+        section {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            padding: 35px;
+            margin-bottom: 35px;
+            transition: transform 0.3s ease;
+        }
+        
+        section:hover {
+            transform: translateY(-5px);
+        }
+        
+        h2 {
+            color: #1a5f3a;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e2e8f0;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        h2::before {
+            content: "";
+            display: inline-block;
+            width: 8px;
+            height: 30px;
+            background: linear-gradient(to bottom, #2c8252, #1a5f3a);
+            margin-right: 15px;
+            border-radius: 4px;
+        }
+        
+        p {
+            margin-bottom: 20px;
+            text-align: justify;
+            font-size: 1.05rem;
+        }
+        
+        /* Tarjetas de información */
+        .info-card {
+            background-color: #f0fdf4;
+            border-left: 4px solid #2c8252;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .info-card h3 {
+            color: #1a5f3a;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        /* Referencias */
+        .referencias {
+            background-color: #f0fdf4;
+            border-left: 4px solid #2c8252;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 0 8px 8px 0;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        .referencias h3 {
+            margin-bottom: 15px;
+            color: #1a5f3a;
+            font-size: 1.4rem;
+        }
+        
+        .referencias ol {
+            padding-left: 20px;
+            columns: 1;
+        }
+        
+        .referencias li {
+            margin-bottom: 15px;
+            text-align: justify;
+            break-inside: avoid;
+            padding: 8px;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 4px;
+        }
+        
+        .url-container {
+            background-color: #f8fafc;
+            padding: 8px;
+            border-radius: 4px;
+            margin-top: 5px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .referencias a {
+            color: #2c8252;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            word-break: break-all;
+            hyphens: auto;
+            display: inline-block;
+            max-width: 100%;
+        }
+        
+        .referencias a:hover {
+            color: #1a5f3a;
+            text-decoration: underline;
+        }
+        
+        /* Pie de página */
+        footer {
+            text-align: center;
+            padding: 25px 0;
+            margin-top: 40px;
+            color: #718096;
+            border-top: 1px solid #e2e8f0;
+            font-size: 1rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav li {
+                border-right: none;
+                border-bottom: 1px solid #f1f1f1;
+            }
+            
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            header p {
+                font-size: 1.1rem;
+            }
+            
+            section {
+                padding: 25px;
+            }
+        }
+        /* Estilos para la tabla */
+.tabla-practica {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 30px 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.tabla-practica caption {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #1a5f3a;
+    padding: 20px;
+    background-color: #f0fdf4;
+    border-bottom: 2px solid #2c8252;
+}
+
+.tabla-practica th {
+    background: linear-gradient(135deg, #2c8252, #1a5f3a);
+    color: white;
+    padding: 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.tabla-practica td {
+    padding: 16px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+    text-align: justify;
+}
+
+.tabla-practica tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+.tabla-practica tr:hover {
+    background-color: #f0fdf4;
+    transition: background-color 0.3s ease;
+}
+
+.tabla-practica tr:last-child td {
+    border-bottom: none;
+}
+
+/* Responsive para tabla */
+@media (max-width: 768px) {
+    .tabla-practica {
+        display: block;
+        overflow-x: auto;
+    }
+    
+    .tabla-practica th,
+    .tabla-practica td {
+        padding: 12px;
+        font-size: 0.95rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Práctica 3 - Refractómetro ABBE</h1>
+            <p>Medición de Índice de Refracción y Contenido de Azúcar</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <nav>
+            <ul>
+                <li><a href="../index.html">Práctica 2</a></li>
+                <li><a href="index.html" class="active">Práctica 3</a></li>
+                <li><a href="../practica 4/index.html">Práctica 4</a></li>
+            </ul>
+        </nav>  
+        
+<body>
+    <header>
+        <div class="container">
+            <h1>Práctica 3 - Refractómetro ABBE</h1>
+            <p>Medición de Índice de Refracción y Contenido de Azúcar</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <nav>
+            <ul>
+                <li><a href="../index.html">Práctica 2</a></li>
+                <li><a href="index.html" class="active">Práctica 3</a></li>
+                <li><a href="../practica 4/index.html">Práctica 4</a></li>
+            </ul>
+        </nav>
+        
+        <section id="introduccion">
+            <h2>Introducción</h2>
+            <p>Usar y manejar el refractómetro ABBE para medir el índice de refracción y el contenido de azúcar de diferentes muestras, además de utilizar el sacarímetro para determinar el contenido de azúcar, siguiendo las indicaciones de la práctica del Instituto Politécnico Nacional.</p>
+        </section>
+        
+        <section id="objetivo">
+            <h2>Objetivo</h2>
+            <p>Usar y manejar el refractómetro ABBE para medir el índice de refracción y el contenido de azúcar de diferentes muestras, además de utilizar el sacarímetro para determinar el contenido de azúcar, siguiendo las indicaciones de la práctica del Instituto Politécnico Nacional.</p>
+        </section>
+        
+        <section id="planteamiento">
+            <h2>Planteamiento del problema</h2>
+            <p>En la industria alimentaria, conocer el contenido de azúcar y el índice de refracción es muy importante para determinar la calidad, madurez y concentración de productos como jugos, bebidas y conservas. Por eso surge la pregunta:</p>
+            <p>¿Cómo podemos medir con precisión estos parámetros usando un refractómetro y un sacarímetro, para asegurar la consistencia y seguridad de los alimentos?</p>
+        </section>
+        
+        <section id="antecedentes">
+            <h2>Antecedentes del refractómetro</h2>
+            <p>El refractómetro es un instrumento óptico que mide el índice de refracción de una sustancia. Este índice muestra cómo cambia la velocidad de la luz al pasar del vacío a otro medio, lo que depende de la densidad de la sustancia¹.</p>
+            
+            <p>El principio se basa en la Ley de Snell, formulada en 1621 por el físico neerlandés Willebrord Snellius, que explica la relación entre los ángulos de incidencia y refracción².</p>
+            
+            <div class="info-card">
+                <h3>Medición de Concentraciones</h3>
+                <p>El índice de refracción permite calcular la concentración de sólidos disueltos, como los azúcares en soluciones acuosas. Se expresa generalmente en valores nD (entre 1.33 y 1.50 para soluciones acuosas) o en grados Brix (°Bx), que indican la cantidad de sacarosa en gramos por cada 100 gramos de solución³.</p>
+            </div>
+            
+            <p>La escala Brix fue creada en el siglo XIX por el químico alemán Adolf Ferdinand Wenceslaus Brix, para medir el contenido de azúcar en soluciones. Esta escala facilitó el trabajo en la industria azucarera y alimentaria⁴.</p>
+            
+            <p>Cada 1 °Bx equivale a 1% de sacarosa en peso, por lo que esta medición permite estimar la dulzura y madurez de frutas, vinos y bebidas⁵.</p>
+            
+            <div class="info-card">
+                <h3>Funcionamiento del Refractómetro</h3>
+                <p>El refractómetro obtiene el valor de °Bx o nD al observar el ángulo crítico en el que la luz se refracta totalmente al pasar por la muestra. Mediante una calibración, el aparato convierte ese valor en una medida útil, ayudando al control de calidad y a evitar problemas como cambios en la viscosidad o fermentaciones no deseadas⁶.</p>
+            </div>
+            
+            <p>El refractómetro ABBE fue inventado en 1869 por el físico alemán Ernst Abbe, quien trabajaba con Carl Zeiss⁷. Este instrumento usaba prismas para medir con precisión el índice de refracción, mejorando los métodos anteriores y permitiendo un análisis más exacto en industrias como la cervecera y azucarera⁸.</p>
+            
+            <p>El sacarímetro, por su parte, es un tipo especial de refractómetro polarimétrico que mide la rotación de la luz polarizada causada por los azúcares. Así determina su concentración y se utiliza junto con el refractómetro en los controles de calidad de la industria azucarera⁹.</p>
+            
+            <div class="info-card">
+                <h3>Procedimiento de Medición</h3>
+                <p>Para realizar una medición, se coloca una gota de muestra entre los prismas del refractómetro. La luz atraviesa la muestra, se refracta según la concentración de sólidos, y se observa una línea clara y oscura en una escala calibrada¹⁰.</p>
+                
+                <p>Las lecturas se expresan en °Bx, ya que esta escala permite interpretar fácilmente las concentraciones. En alimentos, este valor es muy útil para controlar la madurez, el crecimiento de levaduras o mohos, y la estabilidad del producto¹¹.</p>
+            </div>
+            
+            <div class="info-card">
+                <h3>Partes del Refractómetro ABBE</h3>
+                <p>Las partes principales del refractómetro ABBE son:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Prismas de medición:</strong> donde se coloca la muestra.</li>
+                    <li><strong>Fuente de luz:</strong> que puede ser natural o una lámpara.</li>
+                    <li><strong>Lente colimadora:</strong> que dirige los rayos de luz de forma paralela.</li>
+                    <li><strong>Ocular o telescopio:</strong> que permite observar la línea de separación.</li>
+                    <li><strong>Escala graduada:</strong> que muestra los valores en nD o °Bx.</li>
+                    <li><strong>Compensador de temperatura:</strong> ya que el índice de refracción cambia con el calor¹².</li>
+                </ul>
+                <p style="margin-top: 15px;">Estos componentes permiten obtener mediciones exactas y repetibles, fundamentales para los laboratorios y la industria alimentaria.</p>
+            </div>
+                    <!-- Sección de Metodología -->
+        <section id="metodologia">
+            <h2>Metodología</h2>
+            <p>A continuación se describe el procedimiento detallado para la medición del índice de refracción y contenido de azúcar utilizando el refractómetro ABBE:</p>
+            
+            <table class="tabla-practica">
+                <caption>Protocolo de Medición con Refractómetro ABBE</caption>
+                <thead>
+                    <tr>
+                        <th>Actividad</th>
+                        <th>Descripción / Explicación</th>
+                        <th>Material o Equipo</th>
+                        <th>Cuidado o Precaución</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1. Preparación del Prisma</strong></td>
+                        <td>Levanta la tapa del prisma (la placa de vidrio de protección) del refractómetro.</td>
+                        <td>Refractómetro (Portátil o de Abbe)</td>
+                        <td>Evitar tocar la superficie del prisma con los dedos para no dejar grasa o huellas que afecten la lectura.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. Aplicación de la Muestra</strong></td>
+                        <td>Coloca cuidadosamente 2 a 3 gotas de la disolución de azúcar sobre la superficie del prisma. Cierra suavemente la tapa.</td>
+                        <td>Pipeta Pasteur (o gotero), Disolución de azúcar</td>
+                        <td>No rayar el prisma al aplicar la muestra. Asegurarse de que la gota cubra toda el área de medición y evitar el exceso de muestra para no derramarla.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3. Observación Inicial</strong></td>
+                        <td>Observa a través del ocular (el extremo por donde se mira) para ver la escala.</td>
+                        <td>Refractómetro</td>
+                        <td>Mantener el ocular limpio y ajustar el enfoque (si es posible) para ver claramente la escala.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>4. Orientación a la Luz</strong></td>
+                        <td>Dirige el refractómetro hacia una fuente de luz brillante (natural o artificial) para iluminar el prisma.</td>
+                        <td>Fuente de luz (Luz natural o lámpara)</td>
+                        <td>No apuntar directamente al sol para evitar daños oculares. Asegurar una iluminación adecuada para que la línea de división sea clara.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>5. Toma de Lectura</strong></td>
+                        <td>Mueve el ocular o anillo de ajuste hasta que veas claramente la división entre la zona clara (azul) y la zona oscura. La lectura se toma donde la línea divisoria corta la escala.</td>
+                        <td>Refractómetro, Escala de °Brix</td>
+                        <td>Asegurarse de que la muestra esté a la temperatura correcta o aplicar una corrección por temperatura si es necesario, ya que afecta el índice de refracción.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>6. Limpieza y Preparación</strong></td>
+                        <td>Abre la tapa del prisma. Enjuaga el prisma cuidadosamente con agua destilada (o el disolvente apropiado) y seca suavemente con un pañuelo de papel suave o lente.</td>
+                        <td>Agua destilada, Pañuelo de papel suave o de limpieza de lentes</td>
+                        <td>Secar completamente el prisma antes de la siguiente muestra para evitar la dilución o contaminación. No frotar fuertemente para evitar rayones.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>7. Repetición del Proceso</strong></td>
+                        <td>Repite los pasos 2 a 6 para cada una de las diferentes disoluciones de azúcar que se vayan a medir.</td>
+                        <td>Pipeta Pasteur, Diferentes disoluciones</td>
+                        <td>Limpiar a fondo después de cada medición para evitar la contaminación cruzada entre muestras.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>8. Registro de Resultados</strong></td>
+                        <td>Anota las lecturas de °Brix obtenidas para cada disolución en una tabla de datos.</td>
+                        <td>Hoja de datos, Pluma</td>
+                        <td>Asegurar la correcta correspondencia de la lectura de °Brix con la concentración (% p/p) teórica de la muestra analizada.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>9. Graficación de Resultados</strong></td>
+                        <td>Grafica los resultados experimentales de g de azúcar por 100 g de disolución (% p/p) en el eje X versus los °Brix obtenidos en el eje Y.</td>
+                        <td>Papel milimetrado y plumas de colores.</td>
+                        <td>Etiquetar correctamente ambos ejes e incluir un título claro en la gráfica.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+                        <div class="referencias">
+                <h3>Referencias Bibliográficas</h3>
+                <ol>
+                    <li>
+                        Equipos y Laboratorio de Colombia. ¿Qué es un refractómetro, como funciona y para qué sirve? [Internet]. Bogotá: Equipos y Laboratorio de Colombia; s.f. [citado 2025 Oct 20].
+                        <div class="url-container">
+                            Disponible en: <a href="https://www.equiposylaboratorio.com/portal/articulo-ampliado/refractometros:-que-es-un-refractometro-tipos-de-refractometros-como-funcionan-y-para-que-sirven" target="_blank">https://www.equiposylaboratorio.com/portal/articulo-ampliado/refractometros:-que-es-un-refractometro-tipos-de-refractometros-como-funcionan-y-para-que-sirven</a>
+                        </div>
+                    </li>
+                    <li>
+                        Incitec. Refractómetro: ¿Qué es y para qué sirve? [Internet]. Santiago: Incitec; 2024 Ene 24 [citado 2025 Oct 20].
+                        <div class="url-container">
+                            Disponible en: <a href="https://incitec.cl/refractometro-que-es-y-para-que-sirve/" target="_blank">https://incitec.cl/refractometro-que-es-y-para-que-sirve/</a>
+                        </div>
+                    </li>
+                    <li>
+                        Laboratorios EYCO. Usos de los refractómetros y escalas relacionadas [Internet]. Madrid: Laboratorios EYCO; 2023 Mar 2 [citado 2025 Oct 20].
+                        <div class="url-container">
+                            Disponible en: <a href="https://www.laboratorioseyco.com/usos-de-los-refractometros-y-escalas-relacionadas/" target="_blank">https://www.laboratorioseyco.com/usos-de-los-refractometros-y-escalas-relacionadas/</a>
+                        </div>
+                    </li>
+                    <li>
+                        Gisbert Juárez M. Refractómetro: qué es, partes, funcionamiento, tipos… [Internet]. Ingenierizando; [citado el 20 de octubre. 2025].
+                        <div class="url-container">
+                            Disponible en: <a href="https://www.ingenierizando.com/laboratorio/refractometro/" target="_blank">https://www.ingenierizando.com/laboratorio/refractometro/</a>
+                        </div>
+                    </li>
+                    <li>
+                        Scribd. Uso del Refractómetro en Alimentos [Internet]. s.l.: Scribd; s.f. [citado 2025 Oct 20].
+                        <div class="url-container">
+                            Disponible en: <a href="https://es.scribd.com/document/508983610/Uso-del-Refractometro" target="_blank">https://es.scribd.com/document/508983610/Uso-del-Refractometro</a>
+                        </div>
+                    </li>
+                    <li>
+                        Studocu. El refractómetro: Funcionamiento y Aplicaciones en la Industria Alimentaria [Internet]. s.l.: Studocu; s.f. [citado 2025 Oct 20].
+                        <div class="url-container">
+                            Disponible en: <a href="https://www.studocu.com/latam/document/universidad-autonoma-de-chiriqui/quimica-i/el-refractometro-funcionamiento-y-aplicaciones-en-la-industria-alimentaria/137899610" target="_blank">https://www.studocu.com/latam/document/universidad-autonoma-de-chiriqui/quimica-i/el-refractometro-funcionamiento-y-aplicaciones-en-la-industria-alimentaria/137899610</a>
+                        </div>
+                    </li>
+                    <li>
+                        Mettler Toledo. Medición de grados Brix [Internet]. Schwerzenbach: Mettler Toledo; s.f. [citado 2025 Oct 20].
+                        <div class="url-container">
+                            Disponible en: <a href="https://www.mt.com/es/es/home/perm-lp/product-organizations/ana/brix-meters.html" target="_blank">https://www.mt.com/es/es/home/perm-lp/product-organizations/ana/brix-meters.html</a>
+                        </div>
+                    </li>
+                    <li>
+                        OneLab. Para qué es el refractómetro: función y utilidad [Internet]. Buenos Aires: OneLab; 2024 Jun 25 [citado 2025 Oct 20].
+                        <div class="url-container">
+                            Disponible en: <a href="https://www.onelab.com.ar/para-que-es-el-refractometro-funcion-y-utilidad?srsltid=AfmBOoq2QEUyhC2zQCMALMLeCU8620AkG3RTbtcpRLLK2Yf-CCcpUHVB" target="_blank">https://www.onelab.com.ar/para-que-es-el-refractometro-funcion-y-utilidad</a>
+                        </div>
+                    </li>
+                    <li>
+                        HANNA Instruments Colombia. Refractometría en la industria alimentaria [Internet]. Bogotá: HANNA Instruments Colombia; s.f. [citado 2025 Oct 20].
+                        <div class="url-container">
+                            Disponible en: <a href="https://www.hannacolombia.com/blog/post/770/refractometria-en-la-industria-alimentaria?srsltid=AfmBOorXv_jiFaPILjK-YekY7lhfHVLpSpeRLlmsM79wHqmGyavQ1tkB" target="_blank">https://www.hannacolombia.com/blog/post/770/refractometria-en-la-industria-alimentaria</a>
+                        </div>
+                    </li>
+                    <li>
+                        A.KRÜSS Optronic. Refractometría [Internet]. Hamburgo: A.KRÜSS Optronic; s.f. [citado 2025 Oct 20].
+                        <div class="url-container">
+                            Disponible en: <a href="https://www.kruess.com/es/campus/refractometria/" target="_blank">https://www.kruess.com/es/campus/refractometria/</a>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+             <section class="cuestionario">
+            <h2>Cuestionario de Refractometría</h2>
+            
+            <div class="pregunta">
+                <h3>1. Cuadro comparativo sobre las diferencias entre la refracción, reflexión, difracción y dispersión de la luz</h3>
+                
+                <table class="tabla-practica">
+                    <thead>
+                        <tr>
+                            <th>Fenómeno</th>
+                            <th>Descripción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Refracción</strong></td>
+                            <td>Cambio de dirección que experimenta una onda al pasar de un medio material a otro. Esto ocurre porque la velocidad de propagación de la luz es diferente en cada medio. Es el principio detrás de las lentes.<sup>1</sup></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Reflexión</strong></td>
+                            <td>Cambio de dirección de la luz al chocar contra una superficie, regresando al medio inicial. El ángulo de incidencia es igual al ángulo de reflexión. Puede ser especular (superficies lisas) o difusa (superficies rugosas).<sup>1</sup></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Difracción</strong></td>
+                            <td>Desviación u ondulación de las ondas de luz al encontrarse con un obstáculo o pasar a través de una pequeña abertura. Esto hace que la luz se extienda a regiones donde no llegaría si viajara solo en línea recta.<sup>2</sup></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dispersión</strong></td>
+                            <td>Separación de la luz blanca en sus diferentes colores (longitudes de onda). Ocurre porque el índice de refracción de un medio varía ligeramente con la longitud de onda de la luz, lo que hace que cada color se desvíe con un ángulo distinto.<sup>3</sup></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="pregunta">
+                <h3>2. ¿Qué es la refractometría?</h3>
+                <p>La refractometría es un método analítico que se basa en la medición del índice de refracción (n) de una sustancia.<sup>4</sup> El índice de refracción es una propiedad física que indica la velocidad a la que la luz viaja a través de un medio en comparación con su velocidad en el vacío. Dado que el índice de refracción es característico de cada sustancia y depende de su concentración y temperatura, este método se utiliza para determinar la concentración de sustancias disueltas (como azúcar, sal, alcohol, etc.) en líquidos, la pureza de las sustancias y la identificación de compuestos.<sup>4</sup></p>
+            </div>
+            
+            <div class="pregunta">
+                <h3>3. ¿Qué es un refractómetro?</h3>
+                <p>Un refractómetro es un instrumento óptico utilizado para medir el índice de refracción de una sustancia.<sup>5</sup> Su funcionamiento se basa en el principio de que la luz se dobla (se refracta) de manera diferente al pasar a través de una muestra, y esta diferencia está relacionada con la concentración de las sustancias disueltas en ella.<sup>5</sup> El refractómetro traduce esta medición de la refracción a escalas útiles, siendo la más común la escala de grados Brix (°Brix), que es una medida del contenido de sólidos solubles (generalmente azúcares) en una solución.</p>
+            </div>
+            
+            <div class="pregunta">
+                <h3>4. ¿Qué tipos de refractómetros existen y para qué se emplean cada uno de ellos?</h3>
+                
+                <table class="tabla-practica">
+                    <thead>
+                        <tr>
+                            <th>Tipo de Refractómetro</th>
+                            <th>Aplicaciones Principales</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Refractómetro de Abbe</strong></td>
+                            <td>Mide el índice de refracción (nD) con gran precisión en una amplia gama de líquidos y sólidos transparentes. Históricamente, el estándar de laboratorio.<sup>6</sup></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Refractómetro Digital de Laboratorio</strong></td>
+                            <td>Mide el índice de refracción con alta precisión de forma automática. Se utiliza en control de calidad e investigación para líquidos, pastas y sólidos, a menudo con compensación automática de temperatura.<sup>6</sup></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Refractómetro Portátil o Manual (de mano)</strong></td>
+                            <td>Instrumentos pequeños y robustos (ópticos o digitales) para mediciones rápidas y en campo. Se usan en la industria cervecera, vitivinícola, apicultura, control de jugos, y fluidos de automóviles.<sup>6</sup></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Refractómetro en Línea (o de Proceso)</strong></td>
+                            <td>Se instala directamente en tuberías o tanques para monitorear continuamente el índice de refracción (o °Brix) de un fluido en tiempo real, útil para el control de procesos industriales.<sup>6</sup></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="pregunta">
+                <h3>5. Además de la cantidad de azúcar que contiene una bebida, ¿qué otras sustancias presentes en un producto alimenticio pueden ser determinadas a través de la refractometría?</h3>
+                <p>Además del contenido de azúcar (medido en °Brix) en bebidas, jugos o miel, la refractometría permite determinar otras sustancias y parámetros en productos alimenticios, tales como:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Contenido de Sal:</strong> En salmueras y productos enlatados.<sup>7</sup></li>
+                    <li><strong>Grasas y Aceites:</strong> Para verificar la pureza y calidad de aceites comestibles.<sup>7</sup></li>
+                    <li><strong>Proteínas:</strong> Se utiliza en el sector lácteo para verificar su concentración en la leche.<sup>7</sup></li>
+                    <li><strong>Alcohol:</strong> Puede medir la concentración de etanol en bebidas alcohólicas destiladas.<sup>7</sup></li>
+                    <li><strong>Extracto Seco y Humedad:</strong> En concentrados, polvos y otros productos deshidratados.<sup>7</sup></li>
+                </ul>
+            </div>
+        </section>
+ <div class="referencias">
+                <h3>Referencias Bibliográficas</h3>
+                <ol>
+                    <li>
+                        CLPU. Reflexión y Refracción [Internet]. 2023 [citado 20 Oct 2024].
+                        <div class="url-container">
+                            Disponible en: <a href="https://www.clpu.es/src/uploads/2023/12/Reflexion_Refraccion2020.pdf" target="_blank">https://www.clpu.es/src/uploads/2023/12/Reflexion_Refraccion2020.pdf</a>
+                        </div>
+                    </li>
+                    <li>
+                        Evident Scientific. Difracción de la luz [Internet]. [citado 20 Oct 2024].
+                        <div class="url-container">
+                            Disponible en: <a href="https://evidentscientific.com/es/microscope-resource/knowledge-hub/lightandcolor/diffraction" target="_blank">https://evidentscientific.com/es/microscope-resource/knowledge-hub/lightandcolor/diffraction</a>
+                        </div>
+                    </li>
+                    <li>
+                        Educaplus. Dispersión de la luz [Internet]. [citado 20 Oct 2024].
+                        <div class="url-container">
+                            Disponible en: <a href="https://www.educaplus.org/luz/dispersion.html" target="_blank">https://www.educaplus.org/luz/dispersion.html</a>
+                        </div>
+                    </li>
+                    <li>
+                        Kruess. ¿Qué es la Refractometría? [Internet]. [citado 20 Oct 2024].
+                        <div class="url-container">
+                            Disponible en: <a href="https://www.kruess.com/es/campus/refractometria/" target="_blank">https://www.kruess.com/es/campus/refractometria/</a>
+                        </div>
+                    </li>
+                    <li>
+                        Clínica Universidad de Navarra (CUN). Diccionario Médico: Refractómetro [Internet]. [citado 20 Oct 2024].
+                        <div class="url-container">
+                            Disponible en: <a href="https://www.cun.es/diccionario-medico/terminos/refractometro" target="_blank">https://www.cun.es/diccionario-medico/terminos/refractometro</a>
+                        </div>
+                    </li>
+                    <li>
+                        TRDSF. Guía experta en refractómetro: Tipos y uso [Internet]. [citado 20 Oct 2024].
+                        <div class="url-container">
+                            Disponible en: <a href="https://trdsf.com/es/blogs/news/guia-experta-en-refractometro-tipos-y-uso?srsltid=AfmBOoojeaR6BNaFlmIw2d2X6n61wptdqLxO8S8a-x5FvWSeXO5VuNfH" target="_blank">https://trdsf.com/es/blogs/news/guia-experta-en-refractometro-tipos-y-uso</a>
+                        </div>
+                    </li>
+                    <li>
+                        Laboratorios Seyco. Usos de los refractómetros y escalas relacionadas [Internet]. [citado 20 Oct 2024].
+                        <div class="url-container">
+                            Disponible en: <a href="https://www.laboratorioseyco.com/usos-de-los-refractometros-y-escalas-relacionadas" target="_blank">https://www.laboratorioseyco.com/usos-de-los-refractometros-y-escalas-relacionadas</a>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+    <footer>
+        <div class="container">
+            <p>IPN-BBVA-JERS &copy; 2025</p>
+        </div>
+    </footer>
+</body>
+</html>
